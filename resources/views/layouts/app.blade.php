@@ -13,23 +13,28 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f4f8fa;
-            color: #262626;
+            background: #140d1a; /* Latar belakang halaman ungu sangat gelap */
+            color: #f5f0fa; /* Warna teks utama terang agar nyaman dibaca */
         }
 
         .navbar {
-            background: #0b1f3a;
+            background: #2a0b3a; /* Warna navbar ungu gelap sesuai keinginan Anda */
             color: white;
             padding: 14px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); /* Efek bayangan navbar */
         }
 
         .navbar a {
-            color: #21B0A7;
+            color: #d366ff; /* Warna tautan diubah menjadi ungu cerah/neon */
             text-decoration: none;
             font-weight: bold;
+        }
+
+        .navbar a:hover {
+            color: #e599ff; /* Efek saat kursor diarahkan ke link */
         }
 
         .container {
@@ -41,8 +46,8 @@
         footer {
             text-align: center;
             padding: 20px;
-            color: #888;
-            font-size: 30px;
+            color: #7d658c; /* Warna teks footer ungu redup */
+            font-size: 14px; /* Dikecilkan sedikit dari 30px agar lebih proporsional */
         }
     </style>
 </head>

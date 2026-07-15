@@ -14,6 +14,9 @@ Route::get('/', function () {
 Route::get('/profil', [ProfilController::class, 'index'])
     ->name('profil');
 
+Route::get('/mahasiswa/{id}', [ProfilController::class, 'show'])
+    ->name('mahasiswa.show');
+
 //tambahan route ProfilController:
 Route::get('/tentang', [TentangController::class, 'index'])
     ->name('tentang');
