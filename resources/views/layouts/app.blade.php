@@ -52,13 +52,30 @@
     </style>
 </head>
 
-<body>
+<body style="margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh; background-color: #1a0927">
     <nav class="navbar">
         <span>Pemrograman Web - UNTIRTA</span>
-        <a href="{{ route('profil') }}">Profil Saya</a>
+        <a href="{{ route('mahasiswas.index') }}" style="background: #340055; border: 2px solid #d366ff">CRUD</a>
+        <a href="{{ route('profil') }}">Profil Mahasiswa</a>
     </nav>
 
-    <div class="container">
+    <div class="container" style="flex: 1; width: 100%; max-width: 1200px; padding: 20px;">
+
+        {{-- Flash Message Success --}}
+        @if (@session('success'))
+            <div style="background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 14px; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 18px;">✅</span>
+                <span>{{ session('success') }}</span>
+            </div>
+        @endif
+
+        {{-- Flash Message Error --}}
+        @if (session('error'))
+            <div style="background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 14px; border-radius: 8px; margin-bottom: 16px">
+                ⚠️ {{ session('error') }}
+            </div>
+        @endif
+        
         @yield('content')
     </div>
 </body>

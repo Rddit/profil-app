@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfilController;
 // tambah use TentangController
 use App\Http\Controllers\TentangController;
+// tambah use MahasiswaController
+use App\Http\Controllers\MahasiswaController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -20,3 +22,6 @@ Route::get('/mahasiswa/{id}', [ProfilController::class, 'show'])
 //tambahan route ProfilController:
 Route::get('/tentang', [TentangController::class, 'index'])
     ->name('tentang');
+
+//daftarin route resource
+Route::resource('mahasiswas', MahasiswaController::class);
