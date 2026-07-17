@@ -16,6 +16,7 @@ class Mahasiswa extends Model
         'email',
         'github',
         'bio',
+        'user_id'
     ];
 
     //convert tipe data otomatis

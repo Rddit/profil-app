@@ -29,16 +29,20 @@ class MahasiswaController extends Controller
      */
     public function store(Request $request)
     {
-        Mahasiswa::create($request->validate([
-            'nama'       => 'required|string|max:100',
-            'nim'      => 'required|string|unique:mahasiswas,nim',
+        $validated = $request->validate([
+            'nama'      => 'required|string|max:100',
+            'nim'       => 'required|string|unique:mahasiswas,nim',
             'prodi'     => 'required|string|max:100',
             'angkatan'  => 'required|integer|min:2000|max:2045',
             'ipk'       => 'required|numeric|min:0|max:4',
             'email'     => 'nullable|email|max:100',
-            'github'  => 'nullable|string|max:100',
+            'github'    => 'nullable|string|max:100',
             'bio'       => 'nullable|string|max:500',
-        ]));
+        ]);
+
+        $validated['user_id'] = auth()->id();
+
+        Mahasiswa::create($validated);
 
         return redirect()->route('mahasiswas.index')
                          ->with('success', 'Mahasiswa berhasil ditambahkan!');
@@ -58,6 +62,10 @@ class MahasiswaController extends Controller
     public function edit(string $id)
     {
         $mahasiswa = Mahasiswa::findOrFail($id);
+
+        if ($mahasiswa->user_id !== auth()->id()) {
+            abort(403, 'Anda tidak memiliki izin untuk mengedit data ini. Silahkan login dengan akun yang sesuai');
+        }
         return view('mahasiswas.edit', compact('mahasiswa'));
     }
 
@@ -67,6 +75,10 @@ class MahasiswaController extends Controller
     public function update(Request $request, string $id)
     {
         $mahasiswa = Mahasiswa::findOrFail($id);
+        if ($mahasiswa->user_id !== auth()->id()) {
+            abort(403);
+        }
+
         //langsung cek validasi
         $mahasiswa->update($request->validate([
             'nama'       => 'required|string|max:100',
@@ -89,6 +101,10 @@ class MahasiswaController extends Controller
     public function destroy(string $id)
     {
         $mahasiswa = Mahasiswa::findOrFail($id);
+        if ($mahasiswa->user_id !== auth()->id()) {
+            abort(403);
+        }
+
         $nama = $mahasiswa->nama; //simpan nama sebelum dihapus
         $mahasiswa->delete();
 

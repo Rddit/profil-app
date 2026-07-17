@@ -1,6 +1,4 @@
-@extends('layouts.app')
-@section('title', 'Edit ' . $mahasiswa->nama)
-@section('content')
+<x-app-layout>
 <h1 style="color: #2a0b3a; margin-bottom: 20px;">Edit Mahasiswa: {{ $mahasiswa->nama }}</h1>
 
 @if ($errors->any())
@@ -93,5 +91,4 @@
         </a>
     </div>
 </form>
-    
-@endsection
+</x-app-layout>

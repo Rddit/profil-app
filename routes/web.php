@@ -1,27 +1,25 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-// tambahan use ProfilController
-use App\Http\Controllers\ProfilController;
-// tambah use TentangController
-use App\Http\Controllers\TentangController;
-// tambah use MahasiswaController
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\MahasiswaController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-//tambahan route ProfilController:
-Route::get('/profil', [ProfilController::class, 'index'])
-    ->name('profil');
+//route yang butuh login
+Route::resource('mahasiswas', MahasiswaController::class)
+    ->middleware('auth');
 
-Route::get('/mahasiswa/{id}', [ProfilController::class, 'show'])
-    ->name('mahasiswa.show');
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
-//tambahan route ProfilController:
-Route::get('/tentang', [TentangController::class, 'index'])
-    ->name('tentang');
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
-//daftarin route resource
-Route::resource('mahasiswas', MahasiswaController::class);
+require __DIR__.'/auth.php';

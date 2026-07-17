@@ -1,86 +1,63 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Profil App')</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;   
-        }
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #140d1a; /* Latar belakang halaman ungu sangat gelap */
-            color: #f5f0fa; /* Warna teks utama terang agar nyaman dibaca */
-        }
+        <title>{{ config('app.name', 'Laravel') }}</title>
 
-        .navbar {
-            background: #2a0b3a; /* Warna navbar ungu gelap sesuai keinginan Anda */
-            color: white;
-            padding: 14px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); /* Efek bayangan navbar */
-        }
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-        .navbar a {
-            color: #d366ff; /* Warna tautan diubah menjadi ungu cerah/neon */
-            text-decoration: none;
-            font-weight: bold;
-        }
+        <!-- Scripts -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    </head>
+    <body class="font-sans antialiased">
+        <nav class="navbar">
+            <a href="{{ url('/') }}" style="color: white; text-decoration: none; font-weight: bold;">
+                Profil App </a>
+            
+            <div style="display: flex; gap: 16px; align-items: center;">
+                {{-- tampilkan nama jika sudah login --}}
+                @auth
+                    <span style="color: #9321b0; font-size: 14px;">
+                        Halo, {{ auth()->user()->name }}!</span>
 
-        .navbar a:hover {
-            color: #e599ff; /* Efek saat kursor diarahkan ke link */
-        }
+                    <a href="{{ route('mahasiswas.index') }}" style="color: white; text-decoration: none; font-size: 14px;">
+                        Daftar Mahasiswa</a>
 
-        .container {
-            max-width: 760px;
-            margin: 30px auto;
-            padding: 0 16px;
-        }
+                    <form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                        @csrf
+                        <button type="submit" style="background: transparent; border: 1px solid #9321b0; color: #9321b0; padding: 5px 14px; border-radius: 5px; cursor: pointer; font-size: 13px;">
+                            Logout</button>
+                    </form>
+                @endauth
 
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: #7d658c; /* Warna teks footer ungu redup */
-            font-size: 14px; /* Dikecilkan sedikit dari 30px agar lebih proporsional */
-        }
-    </style>
-</head>
-
-<body style="margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh; background-color: #1a0927">
-    <nav class="navbar">
-        <span>Pemrograman Web - UNTIRTA</span>
-        <a href="{{ route('mahasiswas.index') }}" style="background: #340055; border: 2px solid #d366ff">CRUD</a>
-        <a href="{{ route('profil') }}">Profil Mahasiswa</a>
-    </nav>
-
-    <div class="container" style="flex: 1; width: 100%; max-width: 1200px; padding: 20px;">
-
-        {{-- Flash Message Success --}}
-        @if (@session('success'))
-            <div style="background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 14px; border-radius: 8px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
-                <span style="font-size: 18px;">✅</span>
-                <span>{{ session('success') }}</span>
+                {{-- Tampilkan link login/register jika belum login --}}
+                @guest
+                    <a href="{{ route('login') }}" style="color: white; text-decoration: none; font-size: 14px;">Login</a>
+                    <a href="{{ route('register') }}" style="background: #9321b0; color: white; padding: 6px 14px; border-radius: 5px; text-decoration: none; font-size: 13px;">Register</a>
+                @endguest
             </div>
-        @endif
 
-        {{-- Flash Message Error --}}
-        @if (session('error'))
-            <div style="background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 14px; border-radius: 8px; margin-bottom: 16px">
-                ⚠️ {{ session('error') }}
-            </div>
-        @endif
-        
-        @yield('content')
-    </div>
-</body>
+        <div class="min-h-screen bg-gray-100">
+            @include('layouts.navigation')
 
-<footer>
-    &copy; {{ date('Y') }} - Royan Habibie Sukarna
-</footer>
+            <!-- Page Heading -->
+            @isset($header)
+                <header class="bg-white shadow">
+                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                        {{ $header }}
+                    </div>
+                </header>
+            @endisset
+
+            <!-- Page Content -->
+            <main>
+                {{ $slot }}
+            </main>
+        </div>
+    </body>
 </html>

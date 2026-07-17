@@ -1,6 +1,4 @@
-@extends('layouts.app')
-@section('tittle', 'Daftar Mahasiswa')
-@section('content')
+<x-app-layout>
 
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
     <h1 style="color:white">Daftar Mahasiswa</h1>
@@ -18,6 +16,21 @@
             <span style="color: #690682; margin-left:8px; font-weight:bold;">IPK {{ $mhs->ipk }}</span>
         </div>
         <div style="display:flex; gap:8px;">
+            @if ($mhs->user_id === auth()->id())
+                <a href="{{  route('mahasiswas.edit', $mhs->id) }}" 
+                    style="background: #6D28D9; color: white; padding: 6px 14px; border-radius: 5px; text-decoration: none; font-size: 13px;">Edit</a>
+
+                <form method="POST" action="{{ route('mahasiswas.destroy', $mhs->id) }}">
+                    @csrf
+                    @method('delete')
+                    <button type="submit"  onclick="return confirm('Hapus {{ $mhs->nama }} ?')" 
+                            style="background: #DC2626; color: white; padding: 6px 14px; border: none; border-radius: 5px; cursor: pointer; font-size: 13px;">
+                            Hapus</button>
+                </form>
+            @else
+                <span style="color: #999; font-size: 13px; padding: 6px;">
+                    (Data milik orang lain)</span>
+            @endif
             <a href="{{ route('mahasiswas.edit', $mhs->id) }}" style="background: #A855F7; color:white; padding:6px 14px; border-radius:5px; text-decoration:none; font-size: 13px;">
             🔧 Edit
             </a>
@@ -41,4 +54,4 @@
         </a>
     </p>
 @endif
-@endsection
+</x-app-layout>

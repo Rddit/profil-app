@@ -1,6 +1,4 @@
-@extends('layouts.app')
-@section('title', 'Tambah Mahasiswa')
-@section('content')
+<x-app-layout>
 
 <h1 style="color: #2a0b3a; margin-bottom: 20px;">Tambah Mahasiswa Baru</h1>
 
@@ -16,12 +14,12 @@
     </div>
 @endif
 
-<form action="{{ route('mahasiswas.store') }}" method="POST" style="background: white; padding: 24px; border-radius: 10px; border: 1px solid #ddd;">
+<form action="{{ route('mahasiswas.store') }}" method="POST" style="background: white; padding: 24px; border-radius: 10px; border: 1px solid #9ca3af;">
     @csrf
 
     <div style="margin-bottom: 14px;">
         <label style="display: block; font-weight: bold; margin-bottom: 5px;">Nama Lengkap *</label>
-        <input type="text" name="nama" value="{{ old('nama') }}" style="width: 100%; padding: 10px; border: 1px solid {{ $errors->has('nama') ? '#ef4444' : '#ddd' }}; border-radius: 6px; box-sizing: border-box;">
+        <input type="text" name="nama" value="{{ old('nama') }}" style="width: 100%; padding: 10px; border: 1px solid {{ $errors->has('nama') ? '#ef4444' : '#9ca3af' }}; border-radius: 6px; box-sizing: border-box;">
         @error('nama') 
             <span style="color: #ef4444; font-size: 12px;">{{ $message }}</span>    
         @enderror
@@ -29,7 +27,7 @@
 
     <div style="margin-bottom: 14px;">
         <label style="display: block; font-weight: bold; margin-bottom: 5px;">NIM *</label>
-        <input type="text" name="nim" value="{{ old('nim') }}" style="width: 100%; padding: 10px; border: 1px solid {{ $errors->has('nim') ? '#ef4444' : '#ddd' }}; border-radius: 6px; box-sizing: border-box;">
+        <input type="text" name="nim" value="{{ old('nim') }}" style="width: 100%; padding: 10px; border: 1px solid {{ $errors->has('nim') ? '#ef4444' : '#9ca3af' }}; border-radius: 6px; box-sizing: border-box;">
         @error('nim')
             <span style="color: #ef4444; font-size: 12px;">{{ $message }}</span>
         @enderror
@@ -38,7 +36,7 @@
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
         <div>
             <label style="display: block; font-weight: bold; margin-bottom: 5px;">Program Studi *</label>
-            <input type="text" name="prodi" value="{{ old('prodi', 'Informatika') }}" style="width: 100%; padding: 10px; border: 1px solid {{ $errors->has('prodi') ? '#ef4444' : '#ddd' }}; border-radius: 6px; box-sizing: border-box;">
+            <input type="text" name="prodi" value="{{ old('prodi', 'Informatika') }}" style="width: 100%; padding: 10px; border: 1px solid {{ $errors->has('prodi') ? '#ef4444' : '#9ca3af' }}; border-radius: 6px; box-sizing: border-box;">
             @error('prodi')
                 <span style="color: #ef4444; font-size: 12px;">{{ $message }}</span>
             @enderror
@@ -46,7 +44,7 @@
 
         <div>
             <label style="display: block; font-weight: bold; margin-bottom: 5px;">Angkatan *</label>
-            <input type="number" name="angkatan" value="{{ old('angkatan', '2025') }}" style="width: 100%; padding: 10px; border: 1px solid {{ $errors->has('angkatan') ? '#ef4444' : '#ddd' }}; border-radius: 6px; box-sizing: border-box;">
+            <input type="number" name="angkatan" value="{{ old('angkatan', '2025') }}" style="width: 100%; padding: 10px; border: 1px solid {{ $errors->has('angkatan') ? '#ef4444' : '#9ca3af' }}; border-radius: 6px; box-sizing: border-box;">
             @error('angkatan')
                 <span style="color: #ef4444; font-size: 12px;">{{ $message }}</span>
             @enderror
@@ -55,7 +53,7 @@
 
     <div style="margin-bottom: 14px;">
         <label style="display: block; font-weight: bold; margin-bottom: 5px;">IPK *</label>
-        <input type="number" step="0.01" name="ipk" value="{{ old('ipk') }}" style="width: 200px; padding: 10px; border: 1px solid {{ $errors->has('ipk') ? '#ef4444' : '#ddd' }}; border-radius: 6px;">
+        <input type="number" step="0.01" name="ipk" value="{{ old('ipk') }}" style="width: 200px; padding: 10px; border: 1px solid {{ $errors->has('ipk') ? '#ef4444' : '#9ca3af' }}; border-radius: 6px;">
         @error('ipk')
             <span style="color: #ef4444; font-size: 12px;">{{ $message }}</span>
         @enderror
@@ -63,7 +61,7 @@
 
     <div style="margin-bottom: 14px;">
         <label style="display: block; font-weight: bold; margin-bottom: 5px;">Email *</label>
-        <input type="email" name="email" value="{{ old('email') }}" style="width: 100%; padding: 10px; border: 1px solid {{ $errors->has('email') ? '#ef4444' : '#ddd' }}; border-radius: 6px; box-sizing: border-box;">
+        <input type="email" name="email" value="{{ old('email') }}" style="width: 100%; padding: 10px; border: 1px solid {{ $errors->has('email') ? '#ef4444' : '#9ca3af' }}; border-radius: 6px; box-sizing: border-box;">
         @error('email')
             <span style="color: #ef4444; font-size: 12px;">{{ $message }}</span>
         @enderror
@@ -71,7 +69,7 @@
 
     <div style="margin-bottom: 14px;">
         <label style="display: block; font-weight: bold; margin-bottom: 5px;">Github *</label>
-        <input type="text" name="github" value="{{ old('github') }}" placeholder="//github.com/" style="width: 100%; padding: 10px; border: 1px solid {{ $errors->has('github') ? '#ef4444' : '#ddd' }}; border-radius: 6px; box-sizing: border-box;">
+        <input type="text" name="github" value="{{ old('github') }}" placeholder="//github.com/" style="width: 100%; padding: 10px; border: 1px solid {{ $errors->has('github') ? '#ef4444' : '#9ca3af' }}; border-radius: 6px; box-sizing: border-box;">
         @error('github')
             <span style="color: #ef4444; font-size: 12px;">{{ $message }}</span>
         @enderror
@@ -79,7 +77,7 @@
 
     <div style="margin-bottom: 20px;">
         <label style="display: block; font-weight: bold; margin-bottom: 5px;">Bio</label>
-        <textarea name="bio" rows="3" style="width: 100%; padding: 10px; border: 1px solid {{ $errors->has('bio') ? '#ef4444' : '#ddd' }}; border-radius: 6px; box-sizing: border-box;">{{ old('bio') }}</textarea>
+        <textarea name="bio" rows="3" style="width: 100%; padding: 10px; border: 1px solid {{ $errors->has('bio') ? '#ef4444' : '#9ca3af' }}; border-radius: 6px; box-sizing: border-box;">{{ old('bio') }}</textarea>
         @error('bio')
             <span style="color: #ef4444; font-size: 12px;">{{ $message }}</span>
         @enderror
@@ -89,10 +87,9 @@
         <button type="submit" style="background: #0c8206; color: white; padding: 10px 24px; border: none; border-radius: 6px; cursor: pointer; font-size: 15px;">
             💾 Save
         </button>
-        <a href="{{ route('mahasiswas.index') }}" style="background: #820606; padding: 10px 20px; border: 1px solid #ddd; border-radius: 6px; text-decoration: none; color: #666; display: inline-flex; align-items: center;">
+        <a href="{{ route('mahasiswas.index') }}" style="background: #820606; padding: 10px 20px; border: 1px solid #9ca3af; border-radius: 6px; text-decoration: none; color: #666; display: inline-flex; align-items: center;">
             ❌ Cancel
         </a>
     </div>
 </form>
-    
-@endsection
+</x-app-layout>
