@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Mahasiswa;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class MahasiswaController extends Controller
@@ -40,7 +41,9 @@ class MahasiswaController extends Controller
             'bio'       => 'nullable|string|max:500',
         ]);
 
-        $validated['user_id'] = auth()->id();
+        /** @phpstan-ignore-next-line */
+        $validated['user_id'] = auth::id();
+
 
         Mahasiswa::create($validated);
 
@@ -63,7 +66,7 @@ class MahasiswaController extends Controller
     {
         $mahasiswa = Mahasiswa::findOrFail($id);
 
-        if ($mahasiswa->user_id !== auth()->id()) {
+        if ($mahasiswa->user_id !== auth::id()) {
             abort(403, 'Anda tidak memiliki izin untuk mengedit data ini. Silahkan login dengan akun yang sesuai');
         }
         return view('mahasiswas.edit', compact('mahasiswa'));
@@ -75,7 +78,7 @@ class MahasiswaController extends Controller
     public function update(Request $request, string $id)
     {
         $mahasiswa = Mahasiswa::findOrFail($id);
-        if ($mahasiswa->user_id !== auth()->id()) {
+        if ($mahasiswa->user_id !== auth::id()) {
             abort(403);
         }
 
@@ -101,7 +104,7 @@ class MahasiswaController extends Controller
     public function destroy(string $id)
     {
         $mahasiswa = Mahasiswa::findOrFail($id);
-        if ($mahasiswa->user_id !== auth()->id()) {
+        if ($mahasiswa->user_id !== auth::id()) {
             abort(403);
         }
 
